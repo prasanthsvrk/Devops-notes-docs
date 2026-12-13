@@ -1,0 +1,145 @@
+how to download the pdf and notes from this website https://www.ashokit.in/assets/upload-notes/20-DevOps%20Full%20Stack/
+
+The Ashok IT website has a publicly accessible folder containing DevOps Full Stack study materials. You can download the PDFs and notes directly.
+
+Website: Ashok IT – DevOps Full Stack Notes 
+
+I checked the folder. It contains PDF files, TXT notes, and a RAR archive.
+
+1. Download individual PDF files
+Open the website link above.
+
+Some available PDFs include:
+
+14_DevOps_FAQs.pdf
+
+15_AWS_FAQs.pdf
+
+Python_Material.pdf (61 MB)
+
+To download:
+
+Click the PDF filename.
+
+The PDF will open in your browser.
+
+Click the download icon in the PDF viewer.
+
+Choose where to save it.
+
+2. Download individual TXT notes
+The folder also contains notes such as:
+
+Linux Notes
+
+Shell Scripting Notes
+
+Maven
+
+GitHub
+
+Docker
+
+Kubernetes
+
+Jenkins
+
+AWS Notes
+
+Terraform Notes
+
+Ansible Notes
+
+Click any .txt filename to open it, then use Ctrl + S to save it.
+
+3. Download ALL PDFs and notes together (recommended)
+If you want to download all available files at once, you can use wget.
+
+On Windows (PowerShell with Wget installed), Linux or macOS:
+
+Open Terminal or Command Prompt.
+
+Run:
+
+
+bash
+wget -r -np -nd -A "*.pdf,*.txt,*.rar" "https://www.ashokit.in/assets/upload-notes/20-DevOps%20Full%20Stack/"
+This downloads the matching PDF, TXT and RAR files into your current folder.
+
+4. Direct PDF links
+Download DevOps FAQs PDF 
+
+Download AWS FAQs PDF 
+
+Open Linux Notes 
+
+Source: Ashok IT's publicly accessible directory listing. 
+
+ashokit.in
++3
+
+My suggestion: If you are using Windows and don't know how to run commands, I can show you how to download the entire folder with just a few clicks, without installing any software.
+
+
+Log in for personalized, step-by-step guidance.
+
+Continue with Google
+
+Sign up or Log in
+yes using window 11
+
+Great! On Windows 11, you can download all the DevOps PDFs and notes from Ashok IT without downloading each file individually.
+
+The easiest method is using PowerShell, which is already included in Windows 11.
+
+Method 1: Download all files using PowerShell
+Step 1: Open PowerShell
+Press Windows + X.
+
+Select Terminal or Windows PowerShell.
+
+Step 2: Copy and paste this command
+First, create a folder on your Desktop called AshokIT_DevOps.
+
+Then paste this command into PowerShell:
+
+
+powershell
+$folder = "$env:USERPROFILE\Desktop\AshokIT_DevOps"
+New-Item -ItemType Directory -Force -Path $folder
+Step 3: Download all files automatically
+Copy and paste this complete command into PowerShell:
+
+
+powershell
+$base = "https://www.ashokit.in/assets/upload-notes/20-DevOps%20Full%20Stack/"
+$html = (Invoke-WebRequest -Uri $base).Content
+
+$links = [regex]::Matches($html, 'href="([^"]+)"')
+
+foreach ($link in $links) {
+    $href = $link.Groups[1].Value
+
+    if ($href -match '\.(pdf|txt|rar)$') {
+        $url = [uri]::new([uri]$base, $href).AbsoluteUri
+        $filename = [uri]::UnescapeDataString(($href -split '/')[-1])
+        $destination = Join-Path $folder $filename
+
+        Write-Host "Downloading: $filename"
+        Invoke-WebRequest -Uri $url -OutFile $destination
+    }
+}
+
+Write-Host "All downloads completed!"
+Step 4: Check your downloaded files
+Go to your Windows Desktop.
+
+AshokIT_DevOps
+
+Desktop folder
+
+Destination
+You should find all available PDFs, TXT notes and RAR files inside this folder. The website currently lists these file types. 
+
+ashokit.in
+
